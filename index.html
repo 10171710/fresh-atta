@@ -42,7 +42,7 @@
 })();
 </script>
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"></noscript>
-<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="stylesheet" href="assets/css/style.css?v=17">
 <!-- @head:end -->
 </head>
 <body>
@@ -89,7 +89,7 @@
           <li class="nav-item"><a class="nav-link" href="delivery-plans.html">Delivery Plans</a></li>
           <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
           <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html#contact-methods">Contact</a></li>
           <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
         </ul>
         <a class="btn btn-primary d-md-none mt-3 w-100" href="login.html"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i><span>Login Portal</span></a>
@@ -110,8 +110,8 @@
           <h1 id="hero-title" class="h-hero mb-3">Fresh stone-ground atta, <em>straight from our mill.</em></h1>
           <p class="lead-lg mb-4">Whole wheat grains are cleaned, cooled and ground slowly between granite stones in small batches, so the bran, germ and aroma stay in your flour. We pack it the same day and deliver within 24 hours.</p>
           <div class="d-flex flex-wrap gap-3 mb-4">
-            <a class="btn btn-primary btn-lg" href="delivery-plans.html">Start a delivery plan <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
-            <a class="btn btn-ghost btn-lg" href="products.html">Browse our flours</a>
+            <a class="btn btn-primary btn-lg" href="delivery-plans.html#cadences">Start a delivery plan <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost btn-lg" href="products.html#catalogue">Browse our flours</a>
           </div>
           <ul class="check-list d-flex flex-wrap column-gap-4">
             <li>No preservatives</li><li>Free delivery over $20</li><li>Pause or skip anytime</li>
@@ -173,7 +173,7 @@
               <span class="sub">Bag QR traces harvest batch</span>
             </div>
           </div>
-          <a class="btn btn-outline-primary" href="about.html">How we source our grain <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-primary" href="about.html#story">How we source our grain <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
@@ -220,7 +220,7 @@
             <img src="assets/images/step-03-stone-grind.jpg" alt="Hand-dressed natural granite chakki millstone for gentle cold-temperature grain milling." class="step-thumb" loading="lazy" decoding="async">
           </div>
           <h3>Stone-grind</h3>
-          <p>Hand-dressed natural granite stones crush the whole grain gently at low RPM, keeping temperatures below 40 °C.</p>
+          <p>Hand-dressed granite stones crush grain at low RPM, keeping temperatures below 40 °C.</p>
           <div class="step-tag"><i class="bi bi-check2-circle" aria-hidden="true"></i> Cold milled &lt; 40 °C</div>
         </div>
         <div class="item" data-reveal>
@@ -231,7 +231,7 @@
             <img src="assets/images/step-04-pack-dispatch.jpg" alt="Heavy multi-ply breathable kraft paper bags packed with fresh atta and dispatched same afternoon." class="step-thumb" loading="lazy" decoding="async">
           </div>
           <h3>Pack &amp; dispatch</h3>
-          <p>Aero-cooled and packed into breathable multi-ply paper bags, loaded onto climate delivery vans the same afternoon.</p>
+          <p>Packed into breathable paper bags, loaded onto climate delivery vans the same afternoon.</p>
           <div class="step-tag"><i class="bi bi-check2-circle" aria-hidden="true"></i> Same-day dispatch</div>
         </div>
       </div>
@@ -240,7 +240,7 @@
           <span class="badge-fresh"><i class="bi bi-snow" aria-hidden="true"></i> Cold-ground promise</span>
           <p class="mb-0 text-muted small">Every batch is milled strictly below 40 °C with bran and germ intact.</p>
         </div>
-        <a class="link-arrow" href="about.html">Read our full milling story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a class="link-arrow" href="about.html#story">Read our full milling story <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -248,12 +248,10 @@
   <!-- 3. POPULAR PRODUCTS -->
   <section class="section" aria-labelledby="products-title">
     <div class="container-xxl">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5" data-reveal>
-        <div>
-          <span class="eyebrow mb-2"><i class="bi bi-bag-check" aria-hidden="true"></i> Fresh flour shelf</span>
-          <h2 id="products-title" class="h-section mb-0">Our family's favourites</h2>
-        </div>
-        <a class="btn btn-outline-primary" href="products.html">See all products <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow mb-2 d-inline-block"><i class="bi bi-bag-check" aria-hidden="true"></i> Fresh flour shelf</span>
+        <h2 id="products-title" class="h-section mb-3">Our family's favourites</h2>
+        <a class="btn btn-outline-primary" href="products.html#catalogue">See all products <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
       </div>
       <div class="ed-shelf">
         <article class="ed-product" data-reveal>
@@ -309,7 +307,7 @@
               <span class="badge-soft">Fine mill</span>
             </div>
             <h3 class="text-nowrap"><a href="product-details.html">Fresh Besan (Chickpea Flour)</a></h3>
-            <p class="note">Cold-milled from 100% de-husked Bengal gram. Exceptionally fine, fragrant and lump-free for kadhi and pakoras.</p>
+            <p class="note">Cold-milled Bengal gram. Exceptionally fine, fragrant and lump-free for kadhi and pakoras.</p>
             <div class="buy">
               <div class="price">$6.40 <small>/ 1 kg</small></div>
               <button class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1" type="button" data-add-to-basket><i class="bi bi-cart-plus" aria-hidden="true"></i><span>Add</span></button>
@@ -317,6 +315,20 @@
           </div>
         </article>
       </div>
+
+      <section class="mm-card p-3 mt-4" data-basket aria-labelledby="home-basket-title" aria-live="polite" hidden>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+          <div class="flex-grow-1">
+            <h3 id="home-basket-title" class="h5 mb-2">Your basket <span class="text-muted small" data-basket-count></span></h3>
+            <p class="mb-2 text-muted small" data-basket-empty>Your basket is empty.</p>
+            <ul class="list-unstyled mb-0" data-basket-items></ul>
+          </div>
+          <div class="text-end">
+            <p class="mb-2">Subtotal: <strong data-basket-total>$0.00</strong></p>
+            <button type="button" class="btn btn-ghost btn-sm" data-basket-clear hidden>Clear basket</button>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -383,7 +395,7 @@
           <span class="eyebrow mb-2"><i class="bi bi-journal-text me-1" aria-hidden="true"></i> From the journal</span>
           <h2 id="journal-title" class="h-section mb-0">Notes from the mill.</h2>
         </div>
-        <a class="btn btn-outline-primary" href="blog.html">Read the blog <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+        <a class="btn btn-outline-primary" href="blog.html#posts">Read the blog <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
       </div>
       <div class="ed-journal-grid">
         <!-- 1. Hand dressing stones -->
@@ -398,7 +410,7 @@
               <span class="text-muted small">· 6 min read</span>
             </div>
             <h3><a href="blog-details.html">Why we still carefully dress our millstones by hand</a></h3>
-            <p class="note mb-3">Every few weeks Meera re-cuts the spiral furrows in our granite chakki stones. Here is why that slow craft decides how cool and velvety soft your flour is.</p>
+            <p class="note mb-3">Every few weeks Meera re-cuts the furrows in our granite chakki stones. Here is why that craft decides how cool and velvety soft your flour is.</p>
             <div class="d-flex align-items-center gap-2 mt-auto pt-2 border-top">
               <img class="avatar" src="assets/images/team-meera.jpg" alt="" loading="lazy" decoding="async">
               <span class="small fw-semibold">By Meera Kapoor <span class="text-muted fw-normal">· Head Miller</span></span>
@@ -471,7 +483,7 @@
             </div>
             <span class="badge-fresh small"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Verified</span>
           </div>
-          <blockquote>“You can see the bran in the dough and the rotis stay soft all day. We cancelled our supermarket flour subscription within a fortnight.”</blockquote>
+          <blockquote>“You can see the bran in the dough and the rotis stay soft all day. We cancelled our subscription within a fortnight.”</blockquote>
           <figcaption class="person">
             <img class="avatar" src="assets/images/customer-1.jpg" alt="Anita Sharma" loading="lazy" decoding="async">
             <div>
@@ -541,7 +553,7 @@
               </div>
             </div>
             <p class="small text-muted mb-3">Reach Meera, Harold or Layla anytime for grain recommendations.</p>
-            <a class="btn btn-outline-primary w-100" href="contact.html">Ask us anything <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+            <a class="btn btn-outline-primary w-100" href="contact.html#contact-methods">Ask us anything <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
           </div>
         </div>
         <div class="ed-faq" data-reveal>
@@ -580,12 +592,12 @@
           <div class="col-lg-7">
             <span class="badge-soft text-warning bg-white-10 mb-3"><i class="bi bi-sparkles me-1" aria-hidden="true"></i> First delivery ships free</span>
             <h2 id="cta-title" class="h-section mb-2 text-white">Taste the difference this week.</h2>
-            <p class="mb-0 text-white-50">Join over 3,200 households getting fresh, stone-ground atta delivered weekly. Pick a plan in under two minutes.</p>
+            <p class="mb-0">Join over 3,200 households getting fresh, stone-ground atta delivered weekly. Pick a plan in under two minutes.</p>
           </div>
           <div class="col-lg-5">
             <div class="d-flex flex-wrap flex-lg-nowrap justify-content-center justify-content-lg-end gap-3">
               <a class="btn btn-light btn-lg px-4" href="register.html"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Create account</a>
-              <a class="btn btn-outline-light btn-lg px-4" href="contact.html">Talk to us</a>
+              <a class="btn btn-outline-light btn-lg px-4" href="contact.html#contact-methods">Talk to us</a>
             </div>
           </div>
         </div>
@@ -620,7 +632,7 @@
           <li><a href="delivery-plans.html">Delivery plans</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="blog.html">Blog &amp; recipes</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html#contact-methods">Contact</a></li>
         </ul>
       </div>
       <div class="col-6 col-lg-3">
@@ -644,7 +656,6 @@
     </div>
     <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
       <span>© <span data-year>2026</span> Millstone &amp; Co. All rights reserved.</span>
-      <span class="text-muted">Preview notice: orders, payments, and account updates are not processed on this site.</span>
     </div>
   </div>
 </footer>
@@ -652,7 +663,7 @@
 <!-- @footer:end -->
 <!-- @scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 <!-- @scripts:end -->
 </body>
 </html>

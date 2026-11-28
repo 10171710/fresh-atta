@@ -380,7 +380,7 @@ POSTS = [
         "prev_file": "blog-details-6.html",
         "prev_title": "How we keep flour below 40 degrees C",
         "next_file": "blog-details-8.html",
-        "next_title": "Millets: jowar, bajra and ragi",
+        "next_title": "Millets for beginners: jowar, bajra, ragi",
         "intro": "Finger millet (ragi) is famous for its dense nutritional profile: three times the calcium of cow's milk and rich in slowly digested polyphenols. But many home cooks find instant ragi dosas dense or rubbery. The solution is simple: a traditional fermented batter that yields lacework-crisp edges and deep umami sweetness.",
         "body_html": """
             <h2>Why fermentation is essential for ragi</h2>
@@ -416,9 +416,9 @@ POSTS = [
     {
         "id": 8,
         "file": "blog-details-8.html",
-        "title_head": "Millets: Jowar, Bajra & Ragi — Millstone & Co.",
+        "title_head": "Millets for beginners: Jowar, Bajra & Ragi — Millstone & Co.",
         "desc_head": "Which millet suits which dish, how much to blend with whole wheat, and how to prevent dry crumbly rotis with hot-water kneading.",
-        "heading": "Millets for beginners: jowar, bajra and ragi",
+        "heading": "Millets for beginners: jowar, bajra, ragi",
         "category": "Nutrition",
         "date": "15 Aug 2026",
         "read_time": "7 min read",
@@ -502,7 +502,7 @@ POSTS = [
         "caption": "Harold Becker and the milling crew inspecting stone alignment before the morning grind at Granary Lane.",
         "author_bio": "Harold founded Millstone & Co. with a single chakki unit in 1987. Nearly four decades later, he continues to work the morning milling shift alongside Meera.",
         "prev_file": "blog-details-8.html",
-        "prev_title": "Millets: jowar, bajra and ragi",
+        "prev_title": "Millets for beginners: jowar, bajra, ragi",
         "next_file": "blog-details.html",
         "next_title": "Why we still dress our millstones by hand",
         "intro": "When people discover Millstone & Co., they often assume we are either a hundred-person corporate food brand or a tiny hobby workshop. In reality, we are five dedicated people working out of a historic brick mill on Granary Lane, grinding grain every morning for more than 3,200 neighborhood households.",
