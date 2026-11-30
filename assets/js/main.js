@@ -409,66 +409,202 @@
     });
   });
 
-  /* ---- In-place Customer Portal Login (stays on same page, gives success) - */
-  var authLoginForm = $('form[data-auth-login]');
-  if (authLoginForm) {
-    authLoginForm.setAttribute('novalidate', '');
-    authLoginForm.addEventListener('submit', function (e) {
+  /* ---- Portal Tab Switching & Views (Customer vs Admin) ------------------- */
+  var portalTabs = $$('[data-portal-tab]');
+  var customerView = document.getElementById('customer-login-view');
+  var adminLoginView = document.getElementById('admin-login-view');
+  var adminRegisterView = document.getElementById('admin-register-view');
+  var portalTitle = document.getElementById('portal-title');
+  var portalDesc = document.getElementById('portal-desc');
+
+  function setPortalTab(target) {
+    if (!portalTabs.length) return;
+    portalTabs.forEach(function (tab) {
+      var isTarget = tab.getAttribute('data-portal-tab') === target;
+      tab.classList.toggle('active', isTarget);
+      tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    });
+
+    if (target === 'admin') {
+      if (portalTitle) portalTitle.textContent = 'Admin Portal Login';
+      if (portalDesc) portalDesc.textContent = 'Sign in to manage mill milling runs, flour batches and customer subscriptions.';
+      if (customerView) customerView.classList.add('d-none');
+      if (adminRegisterView) adminRegisterView.classList.add('d-none');
+      if (adminLoginView) adminLoginView.classList.remove('d-none');
+    } else {
+      if (portalTitle) portalTitle.textContent = 'Customer Login';
+      if (portalDesc) portalDesc.textContent = 'Sign in to manage your delivery schedule, orders and billing.';
+      if (adminLoginView) adminLoginView.classList.add('d-none');
+      if (adminRegisterView) adminRegisterView.classList.add('d-none');
+      if (customerView) customerView.classList.remove('d-none');
+    }
+  }
+
+  portalTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-portal-tab');
+      setPortalTab(target);
+    });
+  });
+
+  // Handle in-page view switch links (e.g. "Create admin credentials" <-> "Back to Admin Login")
+  $$('[data-switch-view]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
       e.preventDefault();
-      if (!authLoginForm.checkValidity()) {
-        authLoginForm.classList.add('was-validated');
-        var bad = $(':invalid', authLoginForm); if (bad) bad.focus();
-        return;
-      }
-      authLoginForm.classList.remove('was-validated');
-      var emailEl = $('#l-email', authLoginForm);
-      var emailVal = (emailEl && emailEl.value.trim()) || 'anita@example.com';
-      var namePart = emailVal.split('@')[0];
-      var displayName = emailVal.toLowerCase().indexOf('anita') > -1 ? 'Anita Sharma' : (namePart.charAt(0).toUpperCase() + namePart.slice(1));
-
-      toast('Welcome back, ' + displayName + '. Your customer portal preview is ready.');
-
-      var cardBody = document.getElementById('auth-card-body');
-      if (cardBody) {
-        cardBody.innerHTML =
-          '<div class="auth-success-state text-center py-2">' +
-          '<div class="auth-success-badge mb-3">' +
-          '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>' +
-          '</div>' +
-          '<div class="auth-pill-status mb-2">' +
-          '<span class="pulse-dot"></span> Customer Session Active' +
-          '</div>' +
-          '<h2 class="h3 fw-bold mb-2">Login Successful!</h2>' +
-          '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>.</p>' +
-          '<div class="auth-session-details text-start mb-4">' +
-          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-          '<span class="text-muted small">Account Email</span>' +
-          '<span class="fw-semibold small font-monospace">' + emailVal + '</span>' +
-          '</div>' +
-          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-          '<span class="text-muted small">Account Role</span>' +
-          '<span class="badge text-bg-success">Customer (Family Plan)</span>' +
-          '</div>' +
-          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-          '<span class="text-muted small">Customer Record ID</span>' +
-          '<span class="font-monospace small">#MM-20418</span>' +
-          '</div>' +
-          '<div class="d-flex justify-content-between align-items-center py-2">' +
-          '<span class="text-muted small">Session Status</span>' +
-          '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
-          '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
-          '</span>' +
-          '</div>' +
-          '</div>' +
-          '<div class="d-grid gap-2">' +
-          '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
-          '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
-          '</button>' +
-          '</div>' +
-          '</div>';
+      var view = link.getAttribute('data-switch-view');
+      if (view === 'admin-register') {
+        setPortalTab('admin');
+        if (adminLoginView) adminLoginView.classList.add('d-none');
+        if (adminRegisterView) adminRegisterView.classList.remove('d-none');
+        if (portalTitle) portalTitle.textContent = 'Create Admin Account';
+        if (portalDesc) portalDesc.textContent = 'Setup authorized work credentials for Millstone operations.';
+      } else if (view === 'admin-login') {
+        setPortalTab('admin');
+      } else if (view === 'customer-login') {
+        setPortalTab('customer');
       }
     });
+  });
+
+  // Check URL hash on page load
+  if (window.location.hash === '#admin') {
+    setPortalTab('admin');
+  } else if (window.location.hash === '#create-admin') {
+    setPortalTab('admin');
+    if (adminLoginView) adminLoginView.classList.add('d-none');
+    if (adminRegisterView) adminRegisterView.classList.remove('d-none');
+    if (portalTitle) portalTitle.textContent = 'Create Admin Account';
+    if (portalDesc) portalDesc.textContent = 'Setup authorized work credentials for Millstone operations.';
   }
+
+  /* ---- In-place Customer & Admin Portal Login (stays on same page) -------- */
+  var authLoginForms = $$('form[data-auth-login]');
+  authLoginForms.forEach(function (form) {
+    form.setAttribute('novalidate', '');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        var bad = $(':invalid', form); if (bad) bad.focus();
+        return;
+      }
+      form.classList.remove('was-validated');
+      var portalType = form.getAttribute('data-portal-type') || 'customer';
+      var cardBody = document.getElementById('auth-card-body');
+
+      if (portalType === 'admin') {
+        var emailEl = $('#admin-email', form);
+        var emailVal = (emailEl && emailEl.value.trim()) || 'admin@millstone.example';
+        var displayName = 'Harold Becker';
+
+        toast('Welcome back, ' + displayName + '. Operations portal preview active.');
+
+        if (cardBody) {
+          cardBody.innerHTML =
+            '<div class="auth-success-state text-center py-2">' +
+            '<div class="auth-success-badge mb-3" style="background: rgba(138, 80, 10, 0.2); border-color: rgba(232, 177, 58, 0.4); color: #e8b13a;">' +
+            '<i class="bi bi-shield-check" aria-hidden="true"></i>' +
+            '</div>' +
+            '<div class="auth-pill-status mb-2">' +
+            '<span class="pulse-dot" style="background: #e8b13a; box-shadow: 0 0 0 0 rgba(232, 177, 58, 0.7);"></span> Admin Session Active' +
+            '</div>' +
+            '<h2 class="h3 fw-bold mb-2">Admin Login Successful!</h2>' +
+            '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>. Operations access granted.</p>' +
+            '<div class="auth-session-details text-start mb-4">' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Account Email</span>' +
+            '<span class="fw-semibold small font-monospace">' + emailVal + '</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Sign-in Method</span>' +
+            '<span class="badge text-bg-warning text-dark fw-bold d-inline-flex align-items-center gap-1">' +
+            '<i class="bi bi-shield-lock-fill"></i> Workstation Password' +
+            '</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Account Role</span>' +
+            '<span class="badge text-bg-warning text-dark fw-bold">Administrator (Master Miller &amp; Operations)</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Admin Record ID</span>' +
+            '<span class="font-monospace small">#ADM-001</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2">' +
+            '<span class="text-muted small">Session Status</span>' +
+            '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
+            '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
+            '</span>' +
+            '</div>' +
+            '</div>' +
+            '<div class="d-grid gap-2">' +
+            '<a href="dashboard.html" class="btn btn-primary">' +
+            '<i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> Access Operations Dashboard' +
+            '</a>' +
+            '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
+            '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
+            '</button>' +
+            '</div>' +
+            '</div>';
+        }
+      } else {
+        // Customer login
+        var emailEl = $('#l-email', form);
+        var emailVal = (emailEl && emailEl.value.trim()) || 'anita@example.com';
+        var namePart = emailVal.split('@')[0];
+        var displayName = emailVal.toLowerCase().indexOf('anita') > -1 ? 'Anita Sharma' : (namePart.charAt(0).toUpperCase() + namePart.slice(1));
+
+        toast('Welcome back, ' + displayName + '. Your customer portal preview is ready.');
+
+        if (cardBody) {
+          cardBody.innerHTML =
+            '<div class="auth-success-state text-center py-2">' +
+            '<div class="auth-success-badge mb-3">' +
+            '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>' +
+            '</div>' +
+            '<div class="auth-pill-status mb-2">' +
+            '<span class="pulse-dot"></span> Customer Session Active' +
+            '</div>' +
+            '<h2 class="h3 fw-bold mb-2">Login Successful!</h2>' +
+            '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>.</p>' +
+            '<div class="auth-session-details text-start mb-4">' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Account Email</span>' +
+            '<span class="fw-semibold small font-monospace">' + emailVal + '</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Sign-in Method</span>' +
+            '<span class="badge text-bg-success d-inline-flex align-items-center gap-1">' +
+            '<i class="bi bi-key-fill"></i> Email &amp; Password' +
+            '</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Account Role</span>' +
+            '<span class="badge text-bg-success">Customer (Family Plan)</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+            '<span class="text-muted small">Customer Record ID</span>' +
+            '<span class="font-monospace small">#MM-20418</span>' +
+            '</div>' +
+            '<div class="d-flex justify-content-between align-items-center py-2">' +
+            '<span class="text-muted small">Session Status</span>' +
+            '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
+            '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
+            '</span>' +
+            '</div>' +
+            '</div>' +
+            '<div class="d-grid gap-2">' +
+            '<a href="dashboard.html" class="btn btn-primary">' +
+            '<i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> Go to Customer Dashboard' +
+            '</a>' +
+            '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
+            '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
+            '</button>' +
+            '</div>' +
+            '</div>';
+        }
+      }
+    });
+  });
 
   /* ---- In-place Customer Account Registration (stays on same page, gives success) - */
   var authRegisterForm = $('form[data-auth-register]');
@@ -542,62 +678,193 @@
     });
   }
 
-  /* ---- Social One-Click Auth (Google / Apple) - Login Successful & stay on same page ---- */
+  /* ---- In-place Admin Credentials Registration (stays on same page) --------- */
+  var authAdminRegForm = $('form[data-auth-admin-register]');
+  if (authAdminRegForm) {
+    authAdminRegForm.setAttribute('novalidate', '');
+    authAdminRegForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!authAdminRegForm.checkValidity()) {
+        authAdminRegForm.classList.add('was-validated');
+        var bad = $(':invalid', authAdminRegForm); if (bad) bad.focus();
+        return;
+      }
+      authAdminRegForm.classList.remove('was-validated');
+      var nameEl = $('#ar-name', authAdminRegForm);
+      var displayName = (nameEl && nameEl.value.trim()) || 'Harold Becker';
+      var emailEl = $('#ar-email', authAdminRegForm);
+      var emailVal = (emailEl && emailEl.value.trim()) || 'admin@millstone.example';
+      var roleEl = $('#ar-role', authAdminRegForm);
+      var roleVal = (roleEl && roleEl.value.trim()) || 'Master Miller & Operations Manager';
+
+      toast('Admin account created! Welcome to Millstone Operations, ' + displayName + '.');
+
+      var cardBody = document.getElementById('auth-card-body');
+      if (cardBody) {
+        cardBody.innerHTML =
+          '<div class="auth-success-state text-center py-2">' +
+          '<div class="auth-success-badge mb-3" style="background: rgba(138, 80, 10, 0.2); border-color: rgba(232, 177, 58, 0.4); color: #e8b13a;">' +
+          '<i class="bi bi-shield-check" aria-hidden="true"></i>' +
+          '</div>' +
+          '<div class="auth-pill-status mb-2">' +
+          '<span class="pulse-dot" style="background: #e8b13a; box-shadow: 0 0 0 0 rgba(232, 177, 58, 0.7);"></span> Admin Account Created &amp; Active' +
+          '</div>' +
+          '<h2 class="h3 fw-bold mb-2">Admin Setup Successful!</h2>' +
+          '<p class="text-muted mb-4">Welcome to Millstone Operations, <strong>' + displayName + '</strong>.</p>' +
+          '<div class="auth-session-details text-start mb-4">' +
+          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+          '<span class="text-muted small">Account Name</span>' +
+          '<span class="fw-semibold small">' + displayName + '</span>' +
+          '</div>' +
+          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+          '<span class="text-muted small">Admin Work Email</span>' +
+          '<span class="fw-semibold small font-monospace">' + emailVal + '</span>' +
+          '</div>' +
+          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+          '<span class="text-muted small">Operations Role</span>' +
+          '<span class="badge text-bg-warning text-dark fw-bold">' + roleVal + '</span>' +
+          '</div>' +
+          '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+          '<span class="text-muted small">Admin Record ID</span>' +
+          '<span class="font-monospace small">#ADM-001</span>' +
+          '</div>' +
+          '<div class="d-flex justify-content-between align-items-center py-2">' +
+          '<span class="text-muted small">Session Status</span>' +
+          '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
+          '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
+          '</span>' +
+          '</div>' +
+          '</div>' +
+          '<div class="d-grid gap-2">' +
+          '<a href="dashboard.html" class="btn btn-primary">' +
+          '<i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> Access Operations Dashboard' +
+          '</a>' +
+          '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
+          '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
+          '</button>' +
+          '</div>' +
+          '</div>';
+      }
+    });
+  }
+
+  /* ---- Social One-Click Auth (Google / Apple) - Customer & Admin Login ---- */
   var socialAuthBtns = $$('[data-auth-provider]');
   if (socialAuthBtns.length) {
     socialAuthBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var provider = btn.getAttribute('data-auth-provider') || 'Google';
+        var portalRole = btn.getAttribute('data-portal-role') || (btn.closest('#admin-login-view') ? 'admin' : 'customer');
         var isRegister = !!$('form[data-auth-register]');
-        var email = provider.toLowerCase() === 'google' ? 'anita.sharma@gmail.com' : 'anita.sharma@icloud.com';
-        var displayName = 'Anita Sharma';
-
-        toast((isRegister ? 'Account created' : 'Login successful') + ' with ' + provider + '! Welcome, ' + displayName + '.');
-
         var cardBody = document.getElementById('auth-card-body');
-        if (cardBody) {
-          cardBody.innerHTML =
-            '<div class="auth-success-state text-center py-2">' +
-            '<div class="auth-success-badge mb-3">' +
-            '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>' +
-            '</div>' +
-            '<div class="auth-pill-status mb-2">' +
-            '<span class="pulse-dot"></span> Authenticated via ' + provider +
-            '</div>' +
-            '<h2 class="h3 fw-bold mb-2">' + (isRegister ? 'Registration Successful!' : 'Login Successful!') + '</h2>' +
-            '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>. Your session is active.</p>' +
-            '<div class="auth-session-details text-start mb-4">' +
-            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-            '<span class="text-muted small">Account Email</span>' +
-            '<span class="fw-semibold small font-monospace">' + email + '</span>' +
-            '</div>' +
-            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-            '<span class="text-muted small">Sign-in Method</span>' +
-            '<span class="badge text-bg-primary d-inline-flex align-items-center gap-1">' +
-            (provider === 'Google' ? '<i class="bi bi-google"></i> Google Account' : '<i class="bi bi-apple"></i> Apple ID') +
-            '</span>' +
-            '</div>' +
-            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-            '<span class="text-muted small">Account Role</span>' +
-            '<span class="badge text-bg-success">Customer (Family Plan)</span>' +
-            '</div>' +
-            '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
-            '<span class="text-muted small">Customer Record ID</span>' +
-            '<span class="font-monospace small">#MM-20418</span>' +
-            '</div>' +
-            '<div class="d-flex justify-content-between align-items-center py-2">' +
-            '<span class="text-muted small">Session Status</span>' +
-            '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
-            '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
-            '</span>' +
-            '</div>' +
-            '</div>' +
-            '<div class="d-grid gap-2">' +
-            '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
-            '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
-            '</button>' +
-            '</div>' +
-            '</div>';
+
+        if (portalRole === 'admin') {
+          var email = provider.toLowerCase() === 'google' ? 'admin.becker@gmail.com' : 'admin@millstone.example';
+          var displayName = 'Harold Becker';
+
+          toast('Admin login successful with ' + provider + '! Welcome, ' + displayName + '.');
+
+          if (cardBody) {
+            cardBody.innerHTML =
+              '<div class="auth-success-state text-center py-2">' +
+              '<div class="auth-success-badge mb-3" style="background: rgba(138, 80, 10, 0.2); border-color: rgba(232, 177, 58, 0.4); color: #e8b13a;">' +
+              '<i class="bi bi-shield-check" aria-hidden="true"></i>' +
+              '</div>' +
+              '<div class="auth-pill-status mb-2">' +
+              '<span class="pulse-dot" style="background: #e8b13a; box-shadow: 0 0 0 0 rgba(232, 177, 58, 0.7);"></span> Admin Session Active (via ' + provider + ')' +
+              '</div>' +
+              '<h2 class="h3 fw-bold mb-2">Admin Login Successful!</h2>' +
+              '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>. Operations access granted.</p>' +
+              '<div class="auth-session-details text-start mb-4">' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Account Email</span>' +
+              '<span class="fw-semibold small font-monospace">' + email + '</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Sign-in Method</span>' +
+              '<span class="badge text-bg-warning text-dark fw-bold d-inline-flex align-items-center gap-1">' +
+              (provider === 'Google' ? '<i class="bi bi-google"></i> Google Workspace' : '<i class="bi bi-apple"></i> Apple ID') +
+              '</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Account Role</span>' +
+              '<span class="badge text-bg-warning text-dark fw-bold">Administrator (Master Miller &amp; Operations)</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Admin Record ID</span>' +
+              '<span class="font-monospace small">#ADM-001</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2">' +
+              '<span class="text-muted small">Session Status</span>' +
+              '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
+              '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="d-grid gap-2">' +
+              '<a href="dashboard.html" class="btn btn-primary">' +
+              '<i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> Access Operations Dashboard' +
+              '</a>' +
+              '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
+              '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
+              '</button>' +
+              '</div>' +
+              '</div>';
+          }
+        } else {
+          // Customer social login
+          var email = provider.toLowerCase() === 'google' ? 'anita.sharma@gmail.com' : 'anita.sharma@icloud.com';
+          var displayName = 'Anita Sharma';
+
+          toast((isRegister ? 'Account created' : 'Login successful') + ' with ' + provider + '! Welcome, ' + displayName + '.');
+
+          if (cardBody) {
+            cardBody.innerHTML =
+              '<div class="auth-success-state text-center py-2">' +
+              '<div class="auth-success-badge mb-3">' +
+              '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>' +
+              '</div>' +
+              '<div class="auth-pill-status mb-2">' +
+              '<span class="pulse-dot"></span> Authenticated via ' + provider +
+              '</div>' +
+              '<h2 class="h3 fw-bold mb-2">' + (isRegister ? 'Registration Successful!' : 'Login Successful!') + '</h2>' +
+              '<p class="text-muted mb-4">Welcome back, <strong>' + displayName + '</strong>. Your session is active.</p>' +
+              '<div class="auth-session-details text-start mb-4">' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Account Email</span>' +
+              '<span class="fw-semibold small font-monospace">' + email + '</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Sign-in Method</span>' +
+              '<span class="badge text-bg-primary d-inline-flex align-items-center gap-1">' +
+              (provider === 'Google' ? '<i class="bi bi-google"></i> Google Account' : '<i class="bi bi-apple"></i> Apple ID') +
+              '</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Account Role</span>' +
+              '<span class="badge text-bg-success">Customer (Family Plan)</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2 border-bottom">' +
+              '<span class="text-muted small">Customer Record ID</span>' +
+              '<span class="font-monospace small">#MM-20418</span>' +
+              '</div>' +
+              '<div class="d-flex justify-content-between align-items-center py-2">' +
+              '<span class="text-muted small">Session Status</span>' +
+              '<span class="text-success fw-bold small d-inline-flex align-items-center gap-1">' +
+              '<i class="bi bi-shield-check" aria-hidden="true"></i> Authenticated (Same Page)' +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="d-grid gap-2">' +
+              '<a href="dashboard.html" class="btn btn-primary">' +
+              '<i class="bi bi-speedometer2 me-1" aria-hidden="true"></i> Go to Customer Dashboard' +
+              '</a>' +
+              '<button type="button" class="btn btn-outline-secondary" onclick="window.location.reload()">' +
+              '<i class="bi bi-box-arrow-left me-1" aria-hidden="true"></i> Sign in as a different user' +
+              '</button>' +
+              '</div>' +
+              '</div>';
+          }
         }
       });
     });

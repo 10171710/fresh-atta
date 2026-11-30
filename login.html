@@ -4,8 +4,8 @@
 <!-- @head {"title": "Log in to the Customer Portal | Millstone & Co.", "description": "Log in to the Millstone & Co. customer portal to manage atta deliveries, view past orders and review invoices.", "file": "login.html", "robots": "noindex"} -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Log in to the Customer Portal | Millstone &amp; Co.</title>
-<meta name="description" content="Log in to the Millstone &amp; Co. customer portal to manage atta deliveries, view past orders and review invoices.">
+<title>Customer &amp; Admin Portal Login | Millstone &amp; Co.</title>
+<meta name="description" content="Log in to the Millstone &amp; Co. customer portal or admin portal to manage deliveries, milling batches, orders and billing.">
 <meta name="theme-color" content="#9a5b0e">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -67,68 +67,201 @@
             <span class="auth-card-sub">&amp; CO. FRESH ATTA</span>
           </span>
         </a>
-        <h1 class="h-section mb-2 text-white">Customer Login</h1>
-        <p class="auth-card-desc mb-0">Sign in to manage your delivery schedule, orders and billing.</p>
+        <h1 class="h-section mb-2 text-white" id="portal-title">Customer Login</h1>
+        <p class="auth-card-desc mb-0" id="portal-desc">Sign in to manage your delivery schedule, orders and billing.</p>
+      </div>
+
+      <!-- Portal Selection Tabs (Customer vs Admin) -->
+      <div class="auth-portal-tabs" role="tablist" aria-label="Select login portal">
+        <button type="button" class="auth-portal-tab active" data-portal-tab="customer" role="tab" aria-selected="true" id="tab-customer">
+          <i class="bi bi-person-fill" aria-hidden="true"></i> Customer Login
+        </button>
+        <button type="button" class="auth-portal-tab admin-tab" data-portal-tab="admin" role="tab" aria-selected="false" id="tab-admin">
+          <i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Admin Portal
+        </button>
       </div>
 
       <!-- Form Body Container / In-Place Success Target -->
       <div id="auth-card-body">
         
-        <!-- Social One-Click Auth CTAs -->
-        <div class="d-grid gap-2 mb-3">
-          <button type="button" class="btn btn-social-auth btn-google w-100" data-auth-provider="Google" aria-label="Sign in with Google">
-            <svg class="social-icon-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.3 0 15.2c0 2.8.7 5.4 1.9 7.8l3.7-2.9z"/><path fill="#34A853" d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.9C3.7 20.6 7.5 23.5 12 23.5z"/></svg>
-            <span>Sign in with Google</span>
-          </button>
-          <button type="button" class="btn btn-social-auth btn-apple w-100" data-auth-provider="Apple" aria-label="Sign in with Apple">
-            <i class="bi bi-apple fs-5" aria-hidden="true"></i>
-            <span>Sign in with Apple</span>
-          </button>
+        <!-- ================= CUSTOMER LOGIN VIEW ================= -->
+        <div id="customer-login-view" class="portal-view">
+          <!-- Social One-Click Auth CTAs -->
+          <div class="d-grid gap-2 mb-3">
+            <button type="button" class="btn btn-social-auth btn-google w-100" data-auth-provider="Google" data-portal-role="customer" aria-label="Sign in with Google">
+              <svg class="social-icon-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.3 0 15.2c0 2.8.7 5.4 1.9 7.8l3.7-2.9z"/><path fill="#34A853" d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.9C3.7 20.6 7.5 23.5 12 23.5z"/></svg>
+              <span>Sign in with Google</span>
+            </button>
+            <button type="button" class="btn btn-social-auth btn-apple w-100" data-auth-provider="Apple" data-portal-role="customer" aria-label="Sign in with Apple">
+              <i class="bi bi-apple fs-5" aria-hidden="true"></i>
+              <span>Sign in with Apple</span>
+            </button>
+          </div>
+
+          <div class="auth-divider my-3">
+            <span>or sign in with email</span>
+          </div>
+
+          <p class="demo-banner mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span><strong>Preview customer sign-in</strong> — use any email and password to explore the customer portal.</span></p>
+
+          <form data-auth-login data-portal-type="customer" aria-label="Customer Log in">
+            <div class="mb-3">
+              <label for="l-email" class="form-label">Customer Email <span class="text-muted">(required)</span></label>
+              <div class="input-icon">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <input type="email" id="l-email" name="email" class="form-control" required autocomplete="email" placeholder="anita@example.com" value="anita@example.com">
+              </div>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="l-password" class="form-label mb-0">Password <span class="text-muted">(required)</span></label>
+                <button type="button" class="btn btn-link p-0 small text-decoration-none" data-demo-toast="Password reset is not available yet. No email was sent.">Forgot password?</button>
+              </div>
+              <div class="input-icon">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+                <input type="password" id="l-password" name="password" class="form-control" required autocomplete="current-password" placeholder="Your password" value="password123">
+                <button type="button" class="btn-pw" data-password-toggle aria-controls="l-password" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="l-remember" name="remember" checked>
+                <label class="form-check-label" for="l-remember">Keep me signed in</label>
+              </div>
+              <span class="small text-muted d-inline-flex align-items-center gap-1">
+                <i class="bi bi-shield-check text-success" aria-hidden="true"></i> Customer Session
+              </span>
+            </div>
+            <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg w-100">
+              <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Log in to Customer Portal
+            </button>
+            <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Sign-in is not connected to a live account service yet.</span></p>
+          </form>
+
+          <p class="text-center mt-4 mb-0 small">New to Millstone? <a href="register.html" class="fw-bold">Create customer account</a></p>
         </div>
 
-        <div class="auth-divider my-3">
-          <span>or sign in with email</span>
+        <!-- ================= ADMIN LOGIN VIEW ================= -->
+        <div id="admin-login-view" class="portal-view d-none">
+          <!-- Admin Social One-Click Auth CTAs (Google CTA for Admin) -->
+          <div class="d-grid gap-2 mb-3">
+            <button type="button" class="btn btn-social-auth btn-google w-100" data-auth-provider="Google" data-portal-role="admin" aria-label="Sign in with Google (Admin)">
+              <svg class="social-icon-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3 0-.8.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12.3 0 15.2c0 2.8.7 5.4 1.9 7.8l3.7-2.9z"/><path fill="#34A853" d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2-6.4-4.8L1.9 16.9C3.7 20.6 7.5 23.5 12 23.5z"/></svg>
+              <span>Sign in with Google</span>
+            </button>
+            <button type="button" class="btn btn-social-auth btn-apple w-100" data-auth-provider="Apple" data-portal-role="admin" aria-label="Sign in with Apple (Admin)">
+              <i class="bi bi-apple fs-5" aria-hidden="true"></i>
+              <span>Sign in with Apple</span>
+            </button>
+          </div>
+
+          <div class="auth-divider my-3">
+            <span>or sign in with admin email</span>
+          </div>
+
+          <p class="demo-banner mb-4"><i class="bi bi-shield-lock" aria-hidden="true"></i><span><strong>Admin Preview</strong> — use work email &amp; master password to access operations.</span></p>
+
+          <form data-auth-login data-portal-type="admin" aria-label="Admin Log in">
+            <div class="mb-3">
+              <label for="admin-email" class="form-label">Admin Work Email <span class="text-muted">(required)</span></label>
+              <div class="input-icon">
+                <i class="bi bi-person-badge" aria-hidden="true"></i>
+                <input type="email" id="admin-email" name="email" class="form-control" required autocomplete="email" placeholder="admin@millstone.example" value="admin@millstone.example">
+              </div>
+              <div class="invalid-feedback">Please enter your authorized admin email.</div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="admin-password" class="form-label mb-0">Admin Master Password <span class="text-muted">(required)</span></label>
+                <button type="button" class="btn btn-link p-0 small text-decoration-none" data-demo-toast="Contact Millstone IT or Harold Becker for password recovery.">Reset access?</button>
+              </div>
+              <div class="input-icon">
+                <i class="bi bi-key-fill" aria-hidden="true"></i>
+                <input type="password" id="admin-password" name="password" class="form-control" required autocomplete="current-password" placeholder="Master admin password" value="adminpassword123">
+                <button type="button" class="btn-pw" data-password-toggle aria-controls="admin-password" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+              </div>
+              <div class="invalid-feedback">Please enter your admin password.</div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="admin-remember" name="remember" checked>
+                <label class="form-check-label" for="admin-remember">Remember admin station</label>
+              </div>
+              <span class="small text-muted d-inline-flex align-items-center gap-1">
+                <i class="bi bi-shield-shaded text-warning" aria-hidden="true"></i> Internal Operations
+              </span>
+            </div>
+            <button type="submit" id="admin-login-submit-btn" class="btn btn-admin-submit btn-lg w-100">
+              <i class="bi bi-shield-lock-fill me-2" aria-hidden="true"></i>Log in to Admin Portal
+            </button>
+            <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Restricted to authorized mill masters and dispatch staff.</span></p>
+          </form>
+
+          <p class="text-center mt-4 mb-0 small">Need admin credentials? <a href="#create-admin" data-switch-view="admin-register" class="fw-bold">Create admin credentials</a></p>
         </div>
 
-        <p class="demo-banner mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span><strong>Preview sign-in</strong> - use any email and password to explore the customer portal.</span></p>
+        <!-- ================= ADMIN CREDENTIAL CREATION VIEW ================= -->
+        <div id="admin-register-view" class="portal-view d-none">
+          <p class="demo-banner mb-3"><i class="bi bi-shield-plus" aria-hidden="true"></i><span><strong>Create Admin Account</strong> — setup work email and password for operations portal.</span></p>
 
-        <form data-auth-login aria-label="Log in">
-          <div class="mb-3">
-            <label for="l-email" class="form-label">Email address <span class="text-muted">(required)</span></label>
-            <div class="input-icon">
-              <i class="bi bi-envelope" aria-hidden="true"></i>
-              <input type="email" id="l-email" name="email" class="form-control" required autocomplete="email" placeholder="anita@example.com" value="anita@example.com">
+          <form data-auth-admin-register aria-label="Create Admin Credentials">
+            <div class="mb-3">
+              <label for="ar-name" class="form-label">Full Name <span class="text-muted">(required)</span></label>
+              <div class="input-icon">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <input type="text" id="ar-name" name="name" class="form-control" required minlength="2" maxlength="60" placeholder="Harold Becker" value="Harold Becker">
+              </div>
+              <div class="invalid-feedback">Please enter your full name.</div>
             </div>
-            <div class="invalid-feedback">Please enter a valid email address.</div>
-          </div>
-          <div class="mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <label for="l-password" class="form-label mb-0">Password <span class="text-muted">(required)</span></label>
-              <button type="button" class="btn btn-link p-0 small text-decoration-none" data-demo-toast="Password reset is not available yet. No email was sent.">Forgot password?</button>
+            <div class="mb-3">
+              <label for="ar-email" class="form-label">Admin Work Email <span class="text-muted">(required)</span></label>
+              <div class="input-icon">
+                <i class="bi bi-envelope-at" aria-hidden="true"></i>
+                <input type="email" id="ar-email" name="email" class="form-control" required autocomplete="email" placeholder="admin@millstone.example" value="admin@millstone.example">
+              </div>
+              <div class="invalid-feedback">Please enter a valid work email address.</div>
             </div>
-            <div class="input-icon">
-              <i class="bi bi-lock" aria-hidden="true"></i>
-              <input type="password" id="l-password" name="password" class="form-control" required autocomplete="current-password" placeholder="Your password" value="password123">
-              <button type="button" class="btn-pw" data-password-toggle aria-controls="l-password" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            <div class="mb-3">
+              <label for="ar-role" class="form-label">Department / Role <span class="text-muted">(required)</span></label>
+              <div class="input-icon">
+                <i class="bi bi-briefcase" aria-hidden="true"></i>
+                <input type="text" id="ar-role" name="role" class="form-control" required placeholder="Master Miller & Operations Manager" value="Master Miller & Operations Manager">
+              </div>
             </div>
-            <div class="invalid-feedback">Please enter your password.</div>
-          </div>
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="form-check mb-0">
-              <input class="form-check-input" type="checkbox" id="l-remember" name="remember" checked>
-              <label class="form-check-label" for="l-remember">Keep me signed in</label>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="ar-password" class="form-label">Password <span class="text-muted">(required)</span></label>
+                <div class="input-icon">
+                  <i class="bi bi-lock" aria-hidden="true"></i>
+                  <input type="password" id="ar-password" name="password" class="form-control" required minlength="8" placeholder="At least 8 chars" value="adminpassword123">
+                  <button type="button" class="btn-pw" data-password-toggle aria-controls="ar-password" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+                <div class="invalid-feedback">Password must be at least 8 characters.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="ar-confirm" class="form-label">Confirm Password <span class="text-muted">(required)</span></label>
+                <div class="input-icon">
+                  <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                  <input type="password" id="ar-confirm" name="confirm" class="form-control" required minlength="8" placeholder="Repeat password" value="adminpassword123">
+                  <button type="button" class="btn-pw" data-password-toggle aria-controls="ar-confirm" aria-pressed="false" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+                <div class="invalid-feedback">Please repeat your password.</div>
+              </div>
             </div>
-            <span class="small text-muted d-inline-flex align-items-center gap-1">
-              <i class="bi bi-shield-check text-success" aria-hidden="true"></i> Chakki Fresh
-            </span>
-          </div>
-          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg w-100">
-            <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Log in to Customer Portal
-          </button>
-          <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Sign-in is not connected to an account service yet.</span></p>
-        </form>
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="ar-terms" name="terms" checked required>
+              <label class="form-check-label small" for="ar-terms">I confirm authorized staff clearance for Millstone operations <span class="text-muted">(required)</span></label>
+            </div>
+            <button type="submit" id="admin-reg-submit-btn" class="btn btn-admin-submit btn-lg w-100">
+              <i class="bi bi-shield-check me-2" aria-hidden="true"></i>Create Admin Account &amp; Log In
+            </button>
+          </form>
 
-        <p class="text-center mt-4 mb-0 small">New to Millstone? <a href="register.html" class="fw-bold">Create an account</a></p>
+          <p class="text-center mt-4 mb-0 small">Already have admin credentials? <a href="#admin" data-switch-view="admin-login" class="fw-bold">Back to Admin Login</a></p>
+        </div>
+
       </div>
 
     </div>

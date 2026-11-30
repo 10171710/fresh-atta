@@ -144,48 +144,69 @@
 </div>
 <!-- @apptop:end -->
     <main id="main" class="app-content">
-      <div class="demo-banner mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Preview account: information shown is illustrative; changes are not saved or sent.</span></div>
-
-      <div class="mb-4">
-        <h1 class="display-font mb-1">Support</h1>
-        <p class="text-muted mb-0">Talk to Layla Haddad and the customer care team, track your requests or find a quick answer below.</p>
+      <!-- Modern Hero Banner matching neurology-sand layout -->
+      <div class="app-welcome-banner mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill status-pill">
+            <span class="pulse-dot" style="background-color: var(--mm-green);"></span>
+            <span class="fw-bold small text-uppercase">Account &amp; Care • Customer Help Desk</span>
+          </div>
+          <span class="badge text-bg-success d-none d-sm-inline-flex align-items-center gap-1">
+            <i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> Care Team Online
+          </span>
+        </div>
+        <h1 class="h2 fw-extrabold mb-1 text-start">Customer Support</h1>
+        <p class="text-muted mb-0 text-start" style="max-width: 50rem;">
+          Talk to Layla Haddad and our customer care team, track your service requests, or find immediate answers.
+        </p>
       </div>
 
+      <!-- Contact options grid -->
       <section class="mb-4" aria-labelledby="contact-h">
-        <h2 class="h4 mb-3" id="contact-h">Contact us</h2>
-        <div class="row g-4">
+        <h2 class="h5 mb-3 fw-bold" id="contact-h">Contact us</h2>
+        <div class="row g-3">
           <div class="col-md-4">
-            <div class="mm-card">
-              <span class="icon-tile green mb-3" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
-              <h3 class="h6">Live chat</h3>
-              <p class="small text-muted">Average reply in under 5 minutes during opening hours.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-demo-toast="Live chat is not available right now. Please email our support team."><i class="bi bi-chat-text" aria-hidden="true"></i> Start a chat</button>
+            <div class="app-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <span class="icon-tile green mb-3" aria-hidden="true"><i class="bi bi-chat-dots"></i></span>
+                <h3 class="h6 fw-bold mb-1">Live chat</h3>
+                <p class="small text-muted mb-3">Average reply in under 5 minutes during opening hours.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm w-100" data-demo-toast="Live chat is not available right now. Please email our support team."><i class="bi bi-chat-text me-1" aria-hidden="true"></i> Start a chat</button>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="mm-card">
-              <span class="icon-tile blue mb-3" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-              <h3 class="h6">Email support</h3>
-              <p class="small text-muted">We answer within one working day.</p>
-              <a class="btn btn-ghost btn-sm" href="mailto:support@millstone.example">support@millstone.example</a>
+            <div class="app-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <span class="icon-tile blue mb-3" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                <h3 class="h6 fw-bold mb-1">Email support</h3>
+                <p class="small text-muted mb-3">We answer within one working day for any milling request.</p>
+              </div>
+              <a class="btn btn-ghost btn-sm border w-100" href="mailto:support@millstone.example"><i class="bi bi-envelope-at me-1" aria-hidden="true"></i> support@millstone.example</a>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="mm-card">
-              <span class="icon-tile" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-              <h3 class="h6">Phone</h3>
-              <p class="small text-muted">Mon–Sat, 7:00 am – 7:00 pm.</p>
-              <a class="btn btn-ghost btn-sm" href="tel:+15550142290">+1 (555) 014-2290</a>
+            <div class="app-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <span class="icon-tile mb-3" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                <h3 class="h6 fw-bold mb-1">Phone support</h3>
+                <p class="small text-muted mb-3">Monday to Saturday, 7:00 am – 7:00 pm.</p>
+              </div>
+              <a class="btn btn-ghost btn-sm border w-100" href="tel:+15550142290"><i class="bi bi-telephone-outbound me-1" aria-hidden="true"></i> +1 (555) 014-2290</a>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- 2-Column: Tickets & New Request Form -->
       <div class="row g-4 mb-4">
         <div class="col-lg-5">
-          <section class="mm-card" aria-labelledby="tickets-h">
-            <h2 class="h5 mb-2" id="tickets-h">Your requests</h2>
-            <ul class="list-clean">
+          <section class="app-card h-100" aria-labelledby="tickets-h">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h5 mb-0 fw-bold" id="tickets-h">Your requests</h2>
+              <span class="badge rounded-pill text-bg-light border small">3 Total</span>
+            </div>
+            <ul class="list-clean mb-0">
               <li>
                 <div class="flex-grow-1">
                   <p class="fw-semibold mb-0">Torn seam on a 5 kg 7-Grain bag</p>
@@ -212,8 +233,8 @@
         </div>
 
         <div class="col-lg-7">
-          <section class="mm-card" aria-labelledby="new-h">
-            <h2 class="h5 mb-3" id="new-h">New support request</h2>
+          <section class="app-card h-100" aria-labelledby="new-h">
+            <h2 class="h5 mb-3 fw-bold" id="new-h">New support request</h2>
             <form data-demo-form data-demo-message="Your request could not be sent. Please email our support team instead." novalidate>
               <div class="row g-3">
                 <div class="col-md-6">
@@ -258,25 +279,25 @@
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="sr-message">Message</label>
-                  <textarea class="form-control" id="sr-message" rows="4" placeholder="Tell us what happened, e.g. which bag, and when it arrived." required></textarea>
+                  <textarea class="form-control" id="sr-message" rows="3" placeholder="Tell us what happened, e.g. which bag, and when it arrived." required></textarea>
                   <div class="invalid-feedback">Please describe the problem.</div>
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="sr-file">Attach a photo (optional)</label>
                   <input type="file" class="form-control" id="sr-file" accept="image/*" aria-describedby="sr-file-help">
-                  <div class="form-text" id="sr-file-help">File uploads are not available yet. JPG or PNG files up to 5 MB will be supported.</div>
+                  <div class="form-text" id="sr-file-help">JPG or PNG files up to 5 MB are supported.</div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary mt-4">Send request</button>
-              <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
+              <button type="submit" class="btn btn-primary mt-3">Send request</button>
             </form>
           </section>
         </div>
       </div>
 
-      <section class="mm-card mb-4" aria-labelledby="chat-h">
-        <h2 class="h5 mb-1" id="chat-h">Conversation example: #T-3187</h2>
-        <p class="small text-muted mb-3">A sample thread about the torn bag seam.</p>
+      <!-- Conversation Thread Card -->
+      <section class="app-card mb-4" aria-labelledby="chat-h">
+        <h2 class="h5 mb-1 fw-bold" id="chat-h">Active conversation: #T-3187</h2>
+        <p class="small text-muted mb-3">Live support thread with Layla Haddad regarding torn seam replacement.</p>
         <div class="d-grid gap-3 mb-4" role="log" aria-label="Sample conversation between Anita Sharma and Layla Haddad">
           <div class="chat-bubble me">
             <strong>Anita</strong><br>Hi, the 5 kg 7-Grain bag from this morning's order has a torn seam and some flour has leaked into the crate. The flour itself looks fine.
@@ -297,15 +318,18 @@
         </div>
         <form data-demo-form data-demo-message="Your reply could not be sent. Please email our support team instead." novalidate>
           <label class="form-label" for="chat-reply">Your reply</label>
-          <textarea class="form-control" id="chat-reply" rows="3" placeholder="Write a reply to Layla" required></textarea>
+          <textarea class="form-control mb-2" id="chat-reply" rows="2" placeholder="Write a reply to Layla" required></textarea>
           <div class="invalid-feedback">Please write a reply first.</div>
-          <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-send" aria-hidden="true"></i> Send reply</button>
-          <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-send me-1" aria-hidden="true"></i> Send reply</button>
         </form>
       </section>
 
-      <section aria-labelledby="faq-h">
-        <h2 class="h4 mb-3" id="faq-h">Help centre</h2>
+      <!-- Help Centre Accordion -->
+      <section class="app-card mb-4" aria-labelledby="faq-h">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0 fw-bold" id="faq-h">Frequently asked questions</h2>
+          <a href="contact.html#contact-methods" class="small fw-semibold text-primary text-decoration-none">Full Help Desk <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
         <div class="accordion" id="supportFaq">
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#sf1" aria-expanded="true" aria-controls="sf1">What if my delivery did not arrive?</button></h3>
@@ -332,8 +356,16 @@
             <div id="sf6" class="accordion-collapse collapse" data-bs-parent="#supportFaq"><div class="accordion-body">Approved refunds go back to your original payment method, or stay as account credit if you prefer. Credit is applied to your next invoice straight away.</div></div>
           </div>
         </div>
-        <p class="mt-4 mb-0">Cannot find your answer? <a href="contact.html#contact-methods">Visit our contact page</a> for the mill address and opening hours.</p>
       </section>
+
+      <!-- Emergency dispatch contact -->
+      <section class="app-card text-center py-4 mb-4" aria-labelledby="emergency-h">
+        <h2 class="h5 mb-1 fw-bold" id="emergency-h">Urgent delivery issue on dispatch day?</h2>
+        <p class="text-muted small mb-3">Call our live dispatch team directly between 6:00 am and 11:00 am for real-time truck routing.</p>
+        <a class="btn btn-primary btn-sm" href="tel:+15550142291"><i class="bi bi-telephone-outbound me-1" aria-hidden="true"></i> Direct dispatch line: +1 (555) 014-2291</a>
+      </section>
+
+      <p class="demo-note mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview uses example data. Support requests are not sent to a live ticketing system.</span></p>
     </main>
   </div>
 </div>

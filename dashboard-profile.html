@@ -144,20 +144,33 @@
 </div>
 <!-- @apptop:end -->
     <main id="main" class="app-content">
-      <div class="demo-banner mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Preview account: information shown is illustrative; changes are not saved or sent.</span></div>
-
-      <div class="mb-4">
-        <h1 class="display-font mb-1">Profile &amp; preferences</h1>
-        <p class="text-muted mb-0">Your details, delivery addresses and how you like your flour milled. Customer MM-20418, Family plan.</p>
+      <!-- Modern Hero Banner matching neurology-sand layout -->
+      <div class="app-welcome-banner mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill status-pill">
+            <span class="pulse-dot"></span>
+            <span class="fw-bold small text-uppercase">Account &amp; Care • Customer MM-20418</span>
+          </div>
+          <span class="status status-info d-none d-sm-inline-flex">Preview Account</span>
+        </div>
+        <h1 class="h2 fw-extrabold mb-1 text-start">Profile &amp; Settings</h1>
+        <p class="text-muted mb-0 text-start" style="max-width: 50rem;">
+          Manage your personal details, delivery addresses, milling preferences and security settings.
+        </p>
       </div>
 
-      <section class="mm-card mb-4" aria-labelledby="personal-h">
-        <h2 class="h5 mb-3" id="personal-h">Personal details</h2>
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <img src="assets/images/avatar-anita.jpg" alt="Profile photo of Anita Sharma" class="avatar avatar-lg" style="border-radius:50%;object-fit:cover;">
+      <!-- Personal Details Card -->
+      <section class="app-card mb-4" aria-labelledby="personal-h">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0 fw-bold" id="personal-h">Personal details</h2>
+          <span class="small text-muted"><i class="bi bi-shield-check text-success me-1"></i>Verified subscriber</span>
+        </div>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <img src="assets/images/avatar-anita.jpg" alt="Profile photo of Anita Sharma" class="avatar" style="width:3.75rem;height:3.75rem;border-radius:50%;object-fit:cover;">
           <div>
-            <p class="fw-semibold mb-1">Anita Sharma</p>
-            <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Profile photo uploads are not available yet."><i class="bi bi-camera" aria-hidden="true"></i> Change photo</button>
+            <p class="fw-bold mb-0">Anita Sharma</p>
+            <p class="small text-muted mb-1">anita.sharma@example.com</p>
+            <button type="button" class="btn btn-ghost btn-sm p-0 text-primary" data-demo-toast="Profile photo uploads are not available yet."><i class="bi bi-camera me-1" aria-hidden="true"></i>Change photo</button>
           </div>
         </div>
         <form data-demo-form data-demo-message="Profile updates are not available yet; no changes were saved." novalidate>
@@ -193,97 +206,108 @@
               </select>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary mt-4">Save details</button>
-          <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <button type="submit" class="btn btn-primary">Save details</button>
+            <span class="small text-muted"><i class="bi bi-info-circle me-1"></i>Changes apply across all your subscription deliveries</span>
+          </div>
         </form>
       </section>
 
+      <!-- Delivery addresses section -->
       <section class="mb-4" aria-labelledby="addresses-h">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <h2 class="h4 mb-0" id="addresses-h">Delivery addresses</h2>
-          <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addressModal"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add address</button>
+          <div>
+            <h2 class="h5 mb-1 fw-bold" id="addresses-h">Delivery addresses</h2>
+            <p class="small text-muted mb-0">Select where your fresh stone-ground atta is delivered</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addressModal"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add address</button>
         </div>
-        <div class="row g-4">
+        <div class="row g-3">
           <div class="col-md-6">
-            <div class="mm-card">
-              <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
-                <h3 class="h6 mb-0">Home</h3>
-                <span class="badge-soft">Default</span>
+            <div class="app-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
+                  <h3 class="h6 mb-0 fw-bold">Home</h3>
+                  <span class="status status-ok">Default</span>
+                </div>
+                <address class="mb-2 text-body">Anita Sharma<br>48 Orchard Row<br>Sunridge</address>
+                <p class="small text-muted mb-3">Leave bags on the porch if nobody answers, Morning 7–10 am.</p>
               </div>
-              <address class="mb-3">Anita Sharma<br>48 Orchard Row<br>Sunridge</address>
-              <p class="small text-muted">Leave bags on the porch if nobody answers, Morning 7–10 am.</p>
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address editing is not available yet; no changes were made." aria-label="Edit Home address"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</button>
-                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Your default address must remain on the account. Choose another default before removing it." aria-label="Remove Home address"><i class="bi bi-trash" aria-hidden="true"></i> Remove</button>
+              <div class="d-flex gap-2 pt-2 border-top">
+                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address editing is not available yet; no changes were made." aria-label="Edit Home address"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Your default address must remain on the account. Choose another default before removing it." aria-label="Remove Home address"><i class="bi bi-trash me-1" aria-hidden="true"></i>Remove</button>
               </div>
             </div>
           </div>
           <div class="col-md-6">
-            <div class="mm-card">
-              <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
-                <h3 class="h6 mb-0">Office</h3>
-                <span class="status status-muted">Secondary</span>
+            <div class="app-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-start justify-content-between gap-3 mb-2">
+                  <h3 class="h6 mb-0 fw-bold">Office</h3>
+                  <span class="status status-muted">Secondary</span>
+                </div>
+                <address class="mb-2 text-body">Anita Sharma, reception desk<br>Unit 6, 90 Weir Street<br>Sunridge</address>
+                <p class="small text-muted mb-3">Weekday deliveries only, Midday 11 am–2 pm.</p>
               </div>
-              <address class="mb-3">Anita Sharma, reception desk<br>Unit 6, 90 Weir Street<br>Sunridge</address>
-              <p class="small text-muted">Weekday deliveries only, Midday 11 am–2 pm.</p>
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address editing is not available yet; no changes were made." aria-label="Edit Office address"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</button>
-                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address removal is not available yet; no changes were made." aria-label="Remove Office address"><i class="bi bi-trash" aria-hidden="true"></i> Remove</button>
+              <div class="d-flex gap-2 pt-2 border-top">
+                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address editing is not available yet; no changes were made." aria-label="Edit Office address"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-demo-toast="Address removal is not available yet; no changes were made." aria-label="Remove Office address"><i class="bi bi-trash me-1" aria-hidden="true"></i>Remove</button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="mm-card mb-4" aria-labelledby="grain-h">
-        <h2 class="h5 mb-1" id="grain-h">Grain &amp; flour preferences</h2>
+      <!-- Grain & flour preferences section -->
+      <section class="app-card mb-4" aria-labelledby="grain-h">
+        <h2 class="h5 mb-1 fw-bold" id="grain-h">Grain &amp; flour preferences</h2>
         <p class="small text-muted mb-3">We use these to pick your swap each delivery and to set the stones.</p>
         <form data-demo-form data-demo-message="Preference updates are not available yet; no changes were saved." novalidate>
-          <fieldset class="mb-4">
+          <fieldset class="mb-3">
             <legend class="form-label">Flours you like to see in your box</legend>
-            <div class="row g-3">
+            <div class="row g-2">
               <div class="col-sm-6 col-xl-3">
-                <label class="choice"><input type="checkbox" name="flours" value="sharbati" checked><span class="choice-body"><strong>Sharbati wheat</strong><br><small class="text-muted">Soft, sweet whole wheat atta</small></span></label>
+                <label class="choice w-100"><input type="checkbox" name="flours" value="sharbati" checked><span class="choice-body p-2"><strong>Sharbati wheat</strong><br><small class="text-muted">Soft, sweet whole wheat atta</small></span></label>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <label class="choice"><input type="checkbox" name="flours" value="7grain" checked><span class="choice-body"><strong>7-grain</strong><br><small class="text-muted">Multigrain blend, high fibre</small></span></label>
+                <label class="choice w-100"><input type="checkbox" name="flours" value="7grain" checked><span class="choice-body p-2"><strong>7-grain</strong><br><small class="text-muted">Multigrain blend, high fibre</small></span></label>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <label class="choice"><input type="checkbox" name="flours" value="ragi"><span class="choice-body"><strong>Ragi</strong><br><small class="text-muted">Finger millet, rich in calcium</small></span></label>
+                <label class="choice w-100"><input type="checkbox" name="flours" value="ragi"><span class="choice-body p-2"><strong>Ragi</strong><br><small class="text-muted">Finger millet, rich in calcium</small></span></label>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <label class="choice"><input type="checkbox" name="flours" value="besan"><span class="choice-body"><strong>Besan</strong><br><small class="text-muted">Fresh gram flour for batters</small></span></label>
+                <label class="choice w-100"><input type="checkbox" name="flours" value="besan"><span class="choice-body p-2"><strong>Besan</strong><br><small class="text-muted">Fresh gram flour for batters</small></span></label>
               </div>
             </div>
           </fieldset>
-          <fieldset class="mb-4">
+          <fieldset class="mb-3">
             <legend class="form-label">Default coarseness</legend>
-            <div class="row g-3">
+            <div class="row g-2">
               <div class="col-sm-4">
-                <label class="choice"><input type="radio" name="coarse" value="fine"><span class="choice-body"><strong>Fine</strong><br><small class="text-muted">Soft phulkas</small></span></label>
+                <label class="choice w-100"><input type="radio" name="coarse" value="fine"><span class="choice-body p-2"><strong>Fine</strong><br><small class="text-muted">Soft phulkas</small></span></label>
               </div>
               <div class="col-sm-4">
-                <label class="choice"><input type="radio" name="coarse" value="medium" checked><span class="choice-body"><strong>Medium</strong><br><small class="text-muted">Everyday rotis</small></span></label>
+                <label class="choice w-100"><input type="radio" name="coarse" value="medium" checked><span class="choice-body p-2"><strong>Medium</strong><br><small class="text-muted">Everyday rotis</small></span></label>
               </div>
               <div class="col-sm-4">
-                <label class="choice"><input type="radio" name="coarse" value="coarse"><span class="choice-body"><strong>Coarse</strong><br><small class="text-muted">Parathas and dalia</small></span></label>
+                <label class="choice w-100"><input type="radio" name="coarse" value="coarse"><span class="choice-body p-2"><strong>Coarse</strong><br><small class="text-muted">Parathas and dalia</small></span></label>
               </div>
             </div>
           </fieldset>
           <div class="mb-3">
             <label class="form-label" for="pf-diet">Allergen or dietary note</label>
-            <textarea class="form-control" id="pf-diet" rows="3" placeholder="e.g. Please keep nut flours away from my grain, we have a nut allergy at home."></textarea>
+            <textarea class="form-control" id="pf-diet" rows="2" placeholder="e.g. Please keep nut flours away from my grain, we have a nut allergy at home."></textarea>
             <div class="form-text">Our mill cleans the stones between grains, but it also handles wheat, so we cannot promise gluten-free flour.</div>
           </div>
           <button type="submit" class="btn btn-primary">Save preferences</button>
-          <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
         </form>
       </section>
 
+      <!-- 2-Column: Notifications & Security -->
       <div class="row g-4 mb-4">
         <div class="col-lg-5">
-          <section class="mm-card" aria-labelledby="notif-h">
-            <h2 class="h5 mb-3" id="notif-h">Notification preferences</h2>
+          <section class="app-card h-100" aria-labelledby="notif-h">
+            <h2 class="h5 mb-3 fw-bold" id="notif-h">Notification preferences</h2>
             <form data-demo-form data-demo-message="Notification settings are not available yet; no changes were saved." novalidate>
               <div class="form-check form-switch mb-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="np-remind" checked>
@@ -301,15 +325,14 @@
                 <input class="form-check-input" type="checkbox" role="switch" id="np-sms">
                 <label class="form-check-label" for="np-sms">SMS text messages</label>
               </div>
-              <button type="submit" class="btn btn-primary">Save notifications</button>
-              <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
+              <button type="submit" class="btn btn-primary mt-2">Save notifications</button>
             </form>
           </section>
         </div>
 
         <div class="col-lg-7">
-          <section class="mm-card" aria-labelledby="security-h">
-            <h2 class="h5 mb-3" id="security-h">Security</h2>
+          <section class="app-card h-100" aria-labelledby="security-h">
+            <h2 class="h5 mb-3 fw-bold" id="security-h">Security &amp; Password</h2>
             <form data-demo-form data-demo-message="Password updates are not available yet; no changes were made." novalidate>
               <div class="mb-3">
                 <label class="form-label" for="pw-current">Current password</label>
@@ -340,17 +363,19 @@
                 </div>
               </div>
               <button type="submit" class="btn btn-primary">Change password</button>
-              <p class="demo-note mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview does not send forms or save changes.</span></p>
             </form>
           </section>
         </div>
       </div>
 
-      <section class="mm-card" aria-labelledby="danger-h">
-        <h2 class="h5 mb-2" id="danger-h"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i> Danger zone</h2>
-        <p class="text-muted">Deleting your account would remove your plan, addresses and order history. Pause your plan instead if you are just away for a while.</p>
-        <button type="button" class="btn btn-ghost" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="bi bi-trash" aria-hidden="true"></i> Delete account</button>
+      <!-- Danger Zone -->
+      <section class="app-card border-danger-subtle mb-4" aria-labelledby="danger-h">
+        <h2 class="h5 mb-2 fw-bold text-danger" id="danger-h"><i class="bi bi-exclamation-octagon me-1" aria-hidden="true"></i> Danger zone</h2>
+        <p class="text-muted small mb-3">Deleting your account would remove your plan, addresses and order history. Pause your plan instead if you are just away for a while.</p>
+        <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="bi bi-trash me-1" aria-hidden="true"></i> Delete account</button>
       </section>
+
+      <p class="demo-note mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i><span>This preview uses example data. Profile updates are not saved or sent.</span></p>
     </main>
   </div>
 </div>
